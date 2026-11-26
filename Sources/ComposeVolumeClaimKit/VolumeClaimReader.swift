@@ -66,7 +66,9 @@ public struct VolumeClaimReader: Sendable {
         for cue in RuleCues.all where !scan.contains(cue.excludes) && !scan.clause.isInstruction {
             guard let topic = cue.topic(scan), let (phrase, words) = scan.match(cue.phrases, from: cue.topicFirst
                 ? topic : nil), !scan.hypothetical(before: phrase),
-                let negated = scan.turned(at: phrase, words: words) else { continue }
+                let negated = scan.turned(at: phrase, words: words),
+                !cue.binds || scan.boundToVolume(at: phrase, phrase: words),
+                cue.requires.isEmpty || scan.anyPosition(of: cue.requires) != nil else { continue }
             let (rule, affirmed) = cue.rule.canonical(affirmed: cue.affirms != negated)
             let statement = Statement(rule: rule, affirmed: affirmed)
             if !found.contains(statement) { found.append(statement) }

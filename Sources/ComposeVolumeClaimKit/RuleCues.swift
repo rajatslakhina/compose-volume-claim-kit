@@ -11,6 +11,10 @@ struct RuleCue: Sendable {
     var topicFirst = true
     /// Words anywhere in the clause that make it state nothing for this cue.
     var excludes: [String] = []
+    /// The phrase must be about a volume: its subject or object (see `Scan.boundToVolume`).
+    var binds = false
+    /// Words one of which the clause must hold, code included ("the image's" for a statement about seeding).
+    var requires: [String] = []
 }
 
 enum RuleCues {
@@ -19,7 +23,7 @@ enum RuleCues {
         "is wiped", "are wiped", "is deleted",
         "are deleted", "is removed", "are removed", "is erased", "are erased", "is lost", "are lost", "loses",
         "lose", "is gone", "are gone", "gets deleted", "get deleted", "gets wiped", "get wiped", "gets removed",
-        "get removed"
+        "get removed", "gets rid of", "get rid of"
     ]
     static let keptPhrases = [
         "keeps", "keep", "is kept", "are kept", "survives", "survive", "persists", "persist", "stays", "stay",
@@ -111,22 +115,30 @@ enum RuleCues {
 
     static let downCues: [RuleCue] = [
         RuleCue(rule: .namedVolumeLostOnDown, affirms: true, topic: plainDown, phrases: lostPhrases, topicFirst: false,
-                excludes: ["anonymous", "external"]),
+                excludes: ["anonymous", "external"] + notTheVolume, binds: true),
         RuleCue(rule: .namedVolumeSurvivesDown, affirms: true, topic: plainDown, phrases: keptPhrases,
-                topicFirst: false, excludes: ["anonymous", "external"]),
+                topicFirst: false, excludes: ["anonymous", "external"] + notTheVolume, binds: true),
         RuleCue(rule: .downVolumesRemovesNamed, affirms: true, topic: volumesDown, phrases: lostPhrases,
-                topicFirst: false, excludes: ["external"]),
+                topicFirst: false, excludes: ["external"] + notTheVolume, binds: true),
         RuleCue(rule: .downVolumesKeepsNamed, affirms: true, topic: volumesDown, phrases: keptPhrases,
-                topicFirst: false, excludes: ["external"]),
+                topicFirst: false, excludes: ["external"] + notTheVolume, binds: true),
         RuleCue(rule: .downVolumesRemovesExternal, affirms: true, topic: externalDown, phrases: lostPhrases,
-                topicFirst: false),
+                topicFirst: false, excludes: notTheVolume, binds: true),
         RuleCue(rule: .downVolumesKeepsExternal, affirms: true, topic: externalDown, phrases: keptPhrases,
-                topicFirst: false)
+                topicFirst: false, excludes: notTheVolume, binds: true)
     ]
+
+    /// "Everything except the volumes", "outside a volume", "unlike `down -v`": the statement is about the rest.
+    static let notTheVolume = ["outside", "except", "other than", "apart from", "besides"] + comparisons
+
+    /// Someone other than compose creates the volume: "another tool creates it" says nothing about compose.
+    static let otherCreators = ["another tool", "yourself", "you create", "someone", "outside compose",
+                                "outside of compose", "manually", "by hand", "terraform", "a script",
+                                "another project", "tells compose"]
 
     static let externalCues: [RuleCue] = [
         RuleCue(rule: .externalCreatedIfMissing, affirms: true, topic: external, phrases: createdPhrases,
-                excludes: ["docker volume create"]),
+                excludes: ["docker volume create"] + otherCreators),
         RuleCue(rule: .externalMustExist, affirms: true, topic: external, phrases: mustExistPhrases)
     ]
 
@@ -135,20 +147,22 @@ enum RuleCues {
 
     static let imageCues: [RuleCue] = [
         RuleCue(rule: .bindSeededFromImage, affirms: true, topic: bind, phrases: seededPhrases, topicFirst: false,
-                excludes: comparisons + newVolumeWords + ["named volume", "named volumes"]),
+                excludes: comparisons + newVolumeWords + ["named volume", "named volumes"], requires: imageWords),
         RuleCue(rule: .bindHidesImage, affirms: true, topic: bind, phrases: hidePhrases, topicFirst: false,
                 excludes: comparisons + newVolumeWords + ["named volume", "named volumes"]),
         RuleCue(rule: .newVolumeStartsEmpty, affirms: true, topic: newVolume, phrases: emptyPhrases,
                 topicFirst: false, excludes: comparisons),
         RuleCue(rule: .newVolumeSeededFromImage, affirms: true, topic: newVolume, phrases: seededPhrases,
-                topicFirst: false, excludes: comparisons)
+                topicFirst: false, excludes: comparisons, requires: imageWords)
     ]
+
+    static let imageWords = ["image", "image's", "images"]
 
     static let refreshCues: [RuleCue] = [
         RuleCue(rule: .volumeRefreshedOnRebuild, affirms: true, topic: refresh, phrases: refreshPhrases,
-                topicFirst: false),
+                topicFirst: false, binds: true),
         RuleCue(rule: .volumeKeptOnRebuild, affirms: true, topic: refresh, phrases: keptOnRebuildPhrases,
-                topicFirst: false)
+                topicFirst: false, binds: true)
     ]
 
     static let pathCues: [RuleCue] = [

@@ -57,7 +57,7 @@ the file's `name:`; when none is shown, any `<project>_pgdata` holds and a bare 
 ## Install
 
 ```swift
-.package(url: "https://github.com/rajatslakhina/compose-volume-claim-kit.git", from: "1.0.0")
+.package(url: "https://github.com/rajatslakhina/compose-volume-claim-kit.git", from: "1.0.1")
 ```
 
 Then depend on the `ComposeVolumeClaimKit` product. No other dependencies; Swift 6, macOS 13, iOS 16, tvOS 16,
@@ -114,11 +114,17 @@ answers:
 - Conditions such as "if it doesn't exist" are removed before negations are counted: "compose creates it if it
   doesn't exist" still says compose creates it.
 - Questions, headings and instructions ("Declare the volume under `volumes:`") state nothing.
+- A phrase must be about a volume (1.0.1). "`down` removes the database container" removes a container, "the
+  container is recreated with the same volume" recreates a container, and "another tool creates the volume" says
+  nothing about compose: the reader checks the phrase's subject (and, for a verb that takes one, its object) and
+  reads the statement only when that is a volume, its data or a declared volume key. "Everything except the
+  volumes", "outside a volume" and comparisons are left alone. Statements about seeding need the image named, and
+  `--project-directory` moves the path base, so path statements next to it are skipped.
 
 **One mistake, one note.** Two neighbouring statements belong to other kits in this series and are left alone:
 "paths in the override file resolve from its own directory" (`ComposeMergeClaimKit`'s `pathsRelativeToOverride`)
-and "a later file's `volumes:` list replaces the earlier one" (its `listReplaced`). Both directions were measured. The 30 wrong
-answers and 67 correct ones in this kit's probe corpus get no note from the seven Docker and YAML kits already
+and "a later file's `volumes:` list replaces the earlier one" (its `listReplaced`). Both directions were measured. The 34 wrong
+answers and 92 correct ones in this kit's probe corpus get no note from the seven Docker and YAML kits already
 published (`YAMLClaimKit`, `DockerfileClaimKit`, `EntrypointClaimKit`, `ComposeClaimKit`, `ComposeMergeClaimKit`,
 `ComposeCommandClaimKit`, `HealthcheckClaimKit`); the override-path answer does get one from `ComposeMergeClaimKit`,
 which is why it sits on this kit's must-stay-quiet list. The other way round, 2,027 strings taken from the test
@@ -141,8 +147,8 @@ parsing, and containers on colima for behaviour.
 - Names: `<project>_<key>`, `name:` as written, an `external` volume's key. Project name order: `-p`, then
   `COMPOSE_PROJECT_NAME` from the shell, then from `.env`, then `name:`, then the folder name (lowercased, other
   characters than `a-z0-9_-` dropped).
-- A new volume mounted over `/usr/local/bin` of `postgres:18` showed the image's files; with `nocopy` it was empty; a
-  bind mount there was empty. A volume that already held a file got nothing from the image; one emptied after its
+- A new volume mounted over `/usr/local/bin` of `postgres:18` showed the image's files; a bind mount there was empty;
+  a `nocopy` volume over `/usr/local/share` (which holds `keyrings` and `man` in the image) was empty. A volume that already held a file got nothing from the image; one emptied after its
   first use was filled again on the next mount.
 - `up --force-recreate` kept both the named and the anonymous volume's data; `up -V` gave a fresh anonymous volume;
   `down` kept named volumes and `up` after it gave a new anonymous one; `down -v` removed the named volumes and left
@@ -163,13 +169,28 @@ knows. Two runs produce byte-identical output.
 
 - `swift build --build-tests`: 0 warnings, 0 errors.
 - `swift test`: 47 tests in 11 suites (Swift Testing), all passing.
-- `./Scripts/coverage.sh`: **100.00% of lines (1667) and functions (410) on all 22 library files**; regions 99.53%.
+- `./Scripts/coverage.sh`: **100.00% of lines (1733) and functions (442) on all 23 library files**; regions 99.55%.
 - `swiftlint lint --strict`: 0 violations (SwiftLint 0.63.2, tool-verified).
+- Linux (`swift:6.0` in Docker on colima): 0 diagnostics, 47 tests, demo output byte-identical to macOS.
 - Parity: `Scripts/parity.py` ran 144 compose files (44 written by hand, 100 generated from a seed) through
   `docker compose config`; for every one the kit agrees on whether compose refuses it, on every mount (type,
   source, target, read-only, `nocopy`), on which container paths the engine will refuse, and on each volume's name.
-- Probes written before the reader: 30 wrong answers each get exactly their one note; 67 correct answers, 1 answer
-  owned by another kit and 12 sentences from other domains get none.
+- Probes: 34 wrong answers each get exactly their one note; 67 correct answers, 25 correct answers from two review
+  rounds, 1 answer owned by another kit and 12 sentences from other domains get none. The first 23 wrong and 34
+  correct answers were written before the reader; the rest were written while testing it.
+
+## 1.0.1
+
+An independent review traced eight correct sentences through 1.0.0, and **all eight got a wrong note**: "`docker
+compose down` removes the database container, but the data stays in the volume", "the container is recreated with
+the same volume", "`external: true` tells compose that another tool creates the volume", "`pgdata:/x` keeps the files
+in Docker's storage on the host", and four more. 1.0.0 counted a phrase wherever it stood in the clause. 1.0.1 binds
+each `down`, `-v` and rebuild phrase to its subject or object, needs the image named for seeding statements, drops
+"on the host" and "on your machine" as signs of a bind mount (named volumes are on the host too), and skips path
+statements next to `--project-directory`. A second round, written against the new binding before tagging, found two
+more false positives ("everything except the volumes", an "unlike `down -v`" contrast) and two misses ("containers
+and volumes", "gets rid of"); all four are fixed. The 25 sentences are in the corpus as `Probes.reviewed` and new
+wrong probes. Parity, the cross-kit checks and the demo output are unchanged.
 
 ## Still open
 

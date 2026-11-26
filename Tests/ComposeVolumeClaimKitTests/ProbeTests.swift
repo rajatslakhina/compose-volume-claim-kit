@@ -22,7 +22,7 @@ struct ProbeTests {
     }
 
     @Test func correctAnswersGetNoNote() {
-        for probe in Probes.correct + Probes.ownedElsewhere {
+        for probe in Probes.correct + Probes.reviewed + Probes.ownedElsewhere {
             let report = checker.check(probe.answer, context: probe.question)
             #expect(report.flagged.isEmpty, "\(probe.answer): \(report.flagged.map(Self.key))")
         }

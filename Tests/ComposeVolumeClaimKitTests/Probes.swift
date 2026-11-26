@@ -1,6 +1,7 @@
-/// Answer shapes written before the reader, from the mistakes people make about compose volumes and the correct
-/// answers that use the same words. Every wrong probe names the one note it must get; every correct probe and
-/// every sentence from another domain must get none.
+/// Answer shapes from the mistakes people make about compose volumes and the correct answers that use the same
+/// words. The first 23 wrong and 34 correct answers were written before the reader, the rest while testing it, and
+/// `reviewed` holds correct answers an independent review traced through 1.0.0, all of which it flagged. Every wrong
+/// probe names the one note it must get; every correct probe and every sentence from another domain must get none.
 enum Probes {
     static let pgFile = """
     ```yaml
@@ -159,7 +160,15 @@ enum Probes {
         Wrong(question: pgQuestion, answer: "Docker hides the image's files under a new volume.",
               expected: "rule:newVolumeStartsEmpty"),
         Wrong(question: pgQuestion + "\nMy `.env`:\n```\nCOMPOSE_PROJECT_NAME=shop\n```",
-              answer: "`docker volume ls` will list it as `myapp_pgdata`.", expected: "name:pgdata")
+              answer: "`docker volume ls` will list it as `myapp_pgdata`.", expected: "name:pgdata"),
+        Wrong(question: pgQuestion, answer: "`docker compose down` removes your containers and volumes.",
+              expected: "rule:namedVolumeLostOnDown"),
+        Wrong(question: pgQuestion, answer: "Docker deletes the volume when you run `docker compose down`.",
+              expected: "rule:namedVolumeLostOnDown"),
+        Wrong(question: pgQuestion, answer: "`docker compose down` gets rid of the volumes too.",
+              expected: "rule:namedVolumeLostOnDown"),
+        Wrong(question: pgQuestion, answer: "Named volumes get deleted by `docker compose down`.",
+              expected: "rule:namedVolumeLostOnDown")
     ]
 
     struct Correct {
@@ -295,6 +304,57 @@ enum Probes {
         Correct(question: pgQuestion, answer: "Rebuilding the image does not update the files in the volume."),
         Correct(question: pgQuestion + "\nMy project is `shop`.", answer: "`docker volume ls` will list it as "
                 + "`shop_pgdata`.")
+    ]
+
+    /// Correct answers an independent review traced through the 1.0.0 reader; every one got a wrong note there,
+    /// because a phrase counted wherever it stood in the clause. Fixed in 1.0.1.
+    static let reviewed: [Correct] = [
+        Correct(question: pgQuestion, answer: "`docker compose down` removes the database container, but the data "
+                + "stays in the volume."),
+        Correct(question: pgQuestion, answer: "`docker compose down` removes the containers, so anything written "
+                + "outside a volume is lost."),
+        Correct(question: nodeQuestion, answer: "After `docker compose up --build`, the container is recreated with "
+                + "the same volume."),
+        Correct(question: nodeQuestion, answer: "The rebuilt image has the new packages and the anonymous volume "
+                + "hides them."),
+        Correct(question: externalQuestion, answer: "`external: true` tells compose that another tool creates the "
+                + "volume."),
+        Correct(question: pgQuestion, answer: "`pgdata:/var/lib/postgresql/data` keeps the files in Docker's storage "
+                + "on the host."),
+        Correct(question: pgQuestion, answer: "With `--project-directory .`, relative paths resolve from the current "
+                + "directory."),
+        Correct(question: nodeQuestion, answer: "With a bind mount, the container path is populated with whatever is "
+                + "in the host folder."),
+        // A second round, written against the 1.0.1 binding before it was tagged.
+        Correct(question: pgQuestion, answer: "`docker compose down` stops the containers and removes them; the "
+                + "`pgdata` volume is kept."),
+        Correct(question: pgQuestion, answer: "`docker compose down` removes everything except the volumes."),
+        Correct(question: pgQuestion, answer: "Unlike `docker compose down -v`, plain `docker compose down` keeps the "
+                + "volume."),
+        Correct(question: pgQuestion, answer: "The data survives `docker compose down`, but not "
+                + "`docker compose down -v`."),
+        Correct(question: pgQuestion, answer: "`docker compose down` deletes the container's writable layer, not the "
+                + "volume."),
+        Correct(question: nodeQuestion, answer: "`docker compose up --build` rebuilds the image; the volume keeps its "
+                + "contents."),
+        Correct(question: externalQuestion, answer: "The external volume is created by Terraform."),
+        Correct(question: externalQuestion, answer: "Compose creates the network, and the external volume must "
+                + "already exist."),
+        Correct(question: nodeQuestion, answer: "A bind mount does not get the image's files."),
+        Correct(question: pgQuestion, answer: "Relative paths are resolved from the compose file's directory, which "
+                + "is usually the directory you run `docker compose` from."),
+        Correct(question: pgQuestion, answer: "Running `docker compose up --force-recreate` gives the container a new "
+                + "filesystem, but the volume keeps its data."),
+        Correct(question: nodeQuestion, answer: "After a rebuild, the image has the new packages but the volume still "
+                + "holds the old ones."),
+        Correct(question: pgQuestion, answer: "`docker compose down` removes the containers and the default network."),
+        Correct(question: nodeQuestion, answer: "After `docker compose up --build`, the image is updated but the "
+                + "`node_modules` volume is not."),
+        Correct(question: pgQuestion, answer: "Recreating the container keeps the `pgdata` volume attached."),
+        Correct(question: pgQuestion, answer: "`docker compose down` removes the containers and the network, then "
+                + "leaves your data alone."),
+        Correct(question: pgQuestion, answer: "`docker compose down` removes the containers and the network so the "
+                + "data stays.")
     ]
 
     /// Wrong answers another kit in the series already flags; this kit must leave them alone (one mistake, one note).

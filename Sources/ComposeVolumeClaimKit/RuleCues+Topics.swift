@@ -38,7 +38,7 @@ extension RuleCues {
     static func volumesDown(_ scan: Scan) -> String.Index? {
         guard scan.context.volumesFlag, aboutVolumes(scan) else { return nil }
         if let own = downPosition(scan) {
-            return SentenceContext.downMentions(scan.clause.text).contains(.volumes) ? own : nil
+            return Set(SentenceContext.downMentions(scan.clause.text)) == [.volumes] ? own : nil
         }
         return scan.context.down == .volumes ? scan.plain.startIndex : nil
     }
@@ -79,7 +79,8 @@ extension RuleCues {
     /// Where relative paths resolve from; `include:` and `extends:` files resolve from their own folder.
     static func relative(_ scan: Scan) -> String.Index? {
         guard scan.anyPosition(of: pathWords) != nil,
-              scan.anyPosition(of: ["include", "included", "includes", "extends"]) == nil else { return nil }
+              scan.anyPosition(of: ["include", "included", "includes", "extends", "project-directory"]) == nil
+        else { return nil }
         return scan.anyPosition(of: ["relative", "resolved", "resolves", "resolve"])
     }
 

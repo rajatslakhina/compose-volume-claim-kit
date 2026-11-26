@@ -6,12 +6,12 @@ enum StatedReader {
         "folder on the host", "directory on the host", "folder on your machine", "directory on your machine",
         "folder from your project", "folder from the project", "directory from your project",
         "directory from the project", "folder in your project", "from your project directory",
-        "from your project folder", "from the project directory", "from the host", "on the host", "on your machine",
-        "local folder", "local directory"
+        "from your project folder", "from the project directory", "local folder", "local directory"
     ]
     static let namedPhrases = [
         "named volume", "docker volume", "volume that docker manages", "volume docker manages",
-        "docker-managed volume", "managed volume"
+        "docker-managed volume", "managed volume", "docker's storage", "docker's own storage", "docker manages",
+        "managed by docker", "docker's data"
     ]
     static let namePhrases = [
         "names the volume", "names it", "will show the volume as", "shows the volume as", "will show it as",
