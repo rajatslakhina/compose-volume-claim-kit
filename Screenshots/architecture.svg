@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="560" viewBox="0 0 980 560">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#57606a"/></marker></defs>
+<rect width="980" height="560" fill="#ffffff"/>
+<text x="490" y="30" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="bold" fill="#1f2328" text-anchor="middle">ComposeVolumeClaimKit&#160;&#8212;&#160;from&#160;an&#160;answer&#160;to&#160;corrections</text>
+<rect x="20" y="60" width="220" height="90" rx="10" fill="#ddf4ff" stroke="#57606a"/>
+<text x="130.0" y="84" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#1f2328" text-anchor="middle">ProviderGatewayKit</text>
+<text x="130.0" y="104" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#424a53" text-anchor="middle">routes&#160;the&#160;chat&#160;request</text>
+<text x="130.0" y="120" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#424a53" text-anchor="middle">returns&#160;the&#160;answer&#160;text</text>
+<rect x="280" y="60" width="420" height="90" rx="10" fill="#fff8c5" stroke="#57606a"/>
+<text x="490.0" y="84" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#1f2328" text-anchor="middle">VolumeLedger&#160;(actor)</text>
+<text x="490.0" y="104" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#424a53" text-anchor="middle">one&#160;conversation:&#160;question&#160;+&#160;answer&#160;per&#160;turn</text>
+<text x="490.0" y="120" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#424a53" text-anchor="middle">earlier&#160;files&#160;count,&#160;repeats&#160;are&#160;marked</text>
+<rect x="740" y="60" width="220" height="90" rx="10" fill="#dafbe1" stroke="#57606a"/>
+<text x="850.0" y="84" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#1f2328" text-anchor="middle">VolumeReport</text>
+<text x="850.0" y="104" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#424a53" text-anchor="middle">verdict,&#160;findings</text>
+<text x="850.0" y="120" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#424a53" text-anchor="middle">one&#160;correction&#160;per&#160;flagged&#160;claim</text>
+<line x1="240" y1="105" x2="280" y2="105" stroke="#57606a" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="700" y1="105" x2="740" y2="105" stroke="#57606a" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="20" y="200" width="300" height="120" rx="10" fill="#f6f8fa" stroke="#57606a"/>
+<text x="170.0" y="224" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#1f2328" text-anchor="middle">SceneReader&#160;→&#160;VolumeScene</text>
+<text x="170.0" y="244" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#424a53" text-anchor="middle">last&#160;compose&#160;file:&#160;declarations,&#160;mounts</text>
+<text x="170.0" y="260" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#424a53" text-anchor="middle">shell&#160;exports&#160;and&#160;.env&#160;(substitution)</text>
+<text x="170.0" y="276" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#424a53" text-anchor="middle">project&#160;name:&#160;env,&#160;.env,&#160;name:</text>
+<text x="170.0" y="292" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#424a53" text-anchor="middle">lines&#160;the&#160;question&#160;showed</text>
+<rect x="340" y="200" width="300" height="120" rx="10" fill="#f6f8fa" stroke="#57606a"/>
+<text x="490.0" y="224" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#1f2328" text-anchor="middle">VolumeClaimReader</text>
+<text x="490.0" y="244" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#424a53" text-anchor="middle">sentences&#160;→&#160;clauses&#160;(sentence&#160;context)</text>
+<text x="490.0" y="260" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#424a53" text-anchor="middle">topic&#160;+&#160;phrase&#160;+&#160;one&#160;adjacent&#160;negation</text>
+<text x="490.0" y="276" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#424a53" text-anchor="middle">other&#160;tools&#160;(docker&#160;run,&#160;k8s)&#160;skipped</text>
+<text x="490.0" y="292" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#424a53" text-anchor="middle">conditions&#160;that&#160;state&#160;nothing&#160;removed</text>
+<rect x="660" y="200" width="300" height="120" rx="10" fill="#f6f8fa" stroke="#57606a"/>
+<text x="810.0" y="224" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#1f2328" text-anchor="middle">VolumeEvaluator</text>
+<text x="810.0" y="244" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#424a53" text-anchor="middle">19&#160;rules:&#160;holds&#160;or&#160;wrong</text>
+<text x="810.0" y="260" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#424a53" text-anchor="middle">stated&#160;mount&#160;type&#160;vs&#160;the&#160;spec</text>
+<text x="810.0" y="276" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#424a53" text-anchor="middle">stated&#160;name&#160;vs&#160;&#60;project&#62;_&#60;key&#62;</text>
+<text x="810.0" y="292" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#424a53" text-anchor="middle">9&#160;file&#160;problems:&#160;wrong&#160;or&#160;caution</text>
+<line x1="490" y1="150" x2="490" y2="200" stroke="#57606a" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="320" y1="260" x2="340" y2="260" stroke="#57606a" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="640" y1="260" x2="660" y2="260" stroke="#57606a" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="810" y1="200" x2="850" y2="150" stroke="#57606a" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="20" y="370" width="300" height="150" rx="10" fill="#fbefff" stroke="#57606a"/>
+<text x="170.0" y="394" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#1f2328" text-anchor="middle">MountReader&#160;+&#160;ProjectReader</text>
+<text x="170.0" y="414" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#424a53" text-anchor="middle">short:&#160;source:target[:options]</text>
+<text x="170.0" y="430" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#424a53" text-anchor="middle">long:&#160;type&#160;/&#160;source&#160;/&#160;target</text>
+<text x="170.0" y="446" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#424a53" text-anchor="middle">duplicate&#160;target:&#160;last&#160;one&#160;wins</text>
+<text x="170.0" y="462" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#424a53" text-anchor="middle">then&#160;undeclared&#160;volumes</text>
+<text x="170.0" y="478" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#424a53" text-anchor="middle">144&#160;parity&#160;cases&#160;=&#160;compose&#160;config</text>
+<rect x="340" y="370" width="300" height="150" rx="10" fill="#fbefff" stroke="#57606a"/>
+<text x="490.0" y="394" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#1f2328" text-anchor="middle">RuleCues&#160;+&#160;SentenceContext</text>
+<text x="490.0" y="414" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#424a53" text-anchor="middle">down&#160;vs&#160;down&#160;-v&#160;(flag&#160;on&#160;the&#160;mention)</text>
+<text x="490.0" y="430" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#424a53" text-anchor="middle">external,&#160;bind,&#160;new&#160;volume,&#160;rebuild</text>
+<text x="490.0" y="446" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#424a53" text-anchor="middle">relative&#160;path&#160;base,&#160;storage&#160;place</text>
+<text x="490.0" y="462" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#424a53" text-anchor="middle">declaration&#160;required</text>
+<text x="490.0" y="478" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#424a53" text-anchor="middle">comparisons&#160;state&#160;the&#160;other&#160;side</text>
+<rect x="660" y="370" width="300" height="150" rx="10" fill="#fbefff" stroke="#57606a"/>
+<text x="810.0" y="394" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#1f2328" text-anchor="middle">StatedReader</text>
+<text x="810.0" y="414" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#424a53" text-anchor="middle">`data:/x`&#160;is&#160;a&#160;named&#160;volume</text>
+<text x="810.0" y="430" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#424a53" text-anchor="middle">`./data:/x`&#160;is&#160;a&#160;bind&#160;mount</text>
+<text x="810.0" y="446" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#424a53" text-anchor="middle">`docker&#160;volume&#160;ls`&#160;shows</text>
+<text x="810.0" y="462" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#424a53" text-anchor="middle">&#60;project&#62;_&#60;key&#62;&#160;unless&#160;name:</text>
+<text x="810.0" y="478" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#424a53" text-anchor="middle">or&#160;external:&#160;then&#160;the&#160;key</text>
+<line x1="170" y1="370" x2="170" y2="320" stroke="#57606a" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="490" y1="370" x2="490" y2="320" stroke="#57606a" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="810" y1="370" x2="810" y2="320" stroke="#57606a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="490" y="548" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#57606a" text-anchor="middle">Pure&#160;Swift&#160;6,&#160;no&#160;dependencies;&#160;Sendable&#160;value&#160;types,&#160;one&#160;actor&#160;for&#160;a&#160;conversation.</text>
+</svg>

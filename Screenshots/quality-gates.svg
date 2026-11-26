@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="414" viewBox="0 0 760 414">
+<rect width="760" height="414" rx="12" fill="#ffffff" stroke="#d0d7de"/>
+<text x="24" y="38" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="bold" fill="#1f2328" text-anchor="start">ComposeVolumeClaimKit&#160;1.0.0&#160;&#8212;&#160;quality&#160;gates</text>
+<rect x="20" y="62" width="720" height="28" rx="6" fill="#f6f8fa"/>
+<circle cx="38" cy="76" r="7" fill="#1a7f37"/><text x="34" y="80" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#ffffff">&#10003;</text>
+<text x="56" y="81" font-family="Menlo, monospace" font-size="13" fill="#1f2328" text-anchor="start">swift&#160;build</text>
+<text x="250" y="81" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#57606a" text-anchor="start">0&#160;warnings,&#160;0&#160;errors&#160;(tests&#160;included)</text>
+<rect x="20" y="98" width="720" height="28" rx="6" fill="#f6f8fa"/>
+<circle cx="38" cy="112" r="7" fill="#1a7f37"/><text x="34" y="116" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#ffffff">&#10003;</text>
+<text x="56" y="117" font-family="Menlo, monospace" font-size="13" fill="#1f2328" text-anchor="start">swift&#160;test</text>
+<text x="250" y="117" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#57606a" text-anchor="start">47&#160;tests&#160;in&#160;11&#160;suites,&#160;all&#160;passing</text>
+<rect x="20" y="134" width="720" height="28" rx="6" fill="#f6f8fa"/>
+<circle cx="38" cy="148" r="7" fill="#1a7f37"/><text x="34" y="152" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#ffffff">&#10003;</text>
+<text x="56" y="153" font-family="Menlo, monospace" font-size="13" fill="#1f2328" text-anchor="start">line&#160;coverage</text>
+<text x="250" y="153" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#57606a" text-anchor="start">100.00%&#160;(1667&#160;lines,&#160;22&#160;library&#160;files)</text>
+<rect x="20" y="170" width="720" height="28" rx="6" fill="#f6f8fa"/>
+<circle cx="38" cy="184" r="7" fill="#1a7f37"/><text x="34" y="188" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#ffffff">&#10003;</text>
+<text x="56" y="189" font-family="Menlo, monospace" font-size="13" fill="#1f2328" text-anchor="start">function&#160;coverage</text>
+<text x="250" y="189" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#57606a" text-anchor="start">100.00%&#160;(410&#160;functions)</text>
+<rect x="20" y="206" width="720" height="28" rx="6" fill="#f6f8fa"/>
+<circle cx="38" cy="220" r="7" fill="#1a7f37"/><text x="34" y="224" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#ffffff">&#10003;</text>
+<text x="56" y="225" font-family="Menlo, monospace" font-size="13" fill="#1f2328" text-anchor="start">region&#160;coverage</text>
+<text x="250" y="225" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#57606a" text-anchor="start">99.53%&#160;(1059&#160;of&#160;1064)</text>
+<rect x="20" y="242" width="720" height="28" rx="6" fill="#f6f8fa"/>
+<circle cx="38" cy="256" r="7" fill="#1a7f37"/><text x="34" y="260" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#ffffff">&#10003;</text>
+<text x="56" y="261" font-family="Menlo, monospace" font-size="13" fill="#1f2328" text-anchor="start">swiftlint&#160;--strict</text>
+<text x="250" y="261" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#57606a" text-anchor="start">0&#160;violations&#160;(SwiftLint&#160;0.63.2)</text>
+<rect x="20" y="278" width="720" height="28" rx="6" fill="#f6f8fa"/>
+<circle cx="38" cy="292" r="7" fill="#1a7f37"/><text x="34" y="296" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#ffffff">&#10003;</text>
+<text x="56" y="297" font-family="Menlo, monospace" font-size="13" fill="#1f2328" text-anchor="start">parity</text>
+<text x="250" y="297" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#57606a" text-anchor="start">144&#160;compose&#160;files&#160;=&#160;docker&#160;compose&#160;config&#160;(30&#160;refused)</text>
+<rect x="20" y="314" width="720" height="28" rx="6" fill="#f6f8fa"/>
+<circle cx="38" cy="328" r="7" fill="#1a7f37"/><text x="34" y="332" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#ffffff">&#10003;</text>
+<text x="56" y="333" font-family="Menlo, monospace" font-size="13" fill="#1f2328" text-anchor="start">probes</text>
+<text x="250" y="333" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#57606a" text-anchor="start">30&#160;wrong&#160;flagged&#160;exactly,&#160;67&#160;correct&#160;+&#160;1&#160;owned&#160;elsewhere&#160;quiet</text>
+<rect x="20" y="350" width="720" height="28" rx="6" fill="#f6f8fa"/>
+<circle cx="38" cy="364" r="7" fill="#1a7f37"/><text x="34" y="368" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#ffffff">&#10003;</text>
+<text x="56" y="369" font-family="Menlo, monospace" font-size="13" fill="#1f2328" text-anchor="start">other&#160;domains</text>
+<text x="250" y="369" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#57606a" text-anchor="start">12&#160;sentences,&#160;no&#160;claims</text>
+</svg>

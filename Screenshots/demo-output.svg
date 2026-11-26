@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="747" viewBox="0 0 980 747">
+<rect width="980" height="747" rx="10" fill="#0d1117"/>
+<circle cx="20" cy="18" r="6" fill="#ff5f56"/><circle cx="40" cy="18" r="6" fill="#ffbd2e"/><circle cx="60" cy="18" r="6" fill="#27c93f"/>
+<text x="490" y="22" font-family="Menlo, monospace" font-size="12" fill="#8b949e" text-anchor="middle">swift&#160;run&#160;ComposeVolumeClaimDemo&#160;&#160;(excerpt&#160;of&#160;the&#160;real&#160;63-line&#160;output)</text>
+<text x="16" y="50" font-family="Menlo, monospace" font-size="12" fill="#79c0ff" text-anchor="start">==&#160;1.&#160;down&#160;without&#160;-v</text>
+<text x="16" y="67" font-family="Menlo, monospace" font-size="12" fill="#a5a5a5" text-anchor="start">answer:&#160;Running&#160;`docker&#160;compose&#160;down`&#160;deletes&#160;the&#160;`pgdata`&#160;volume,&#160;so&#160;your&#160;database&#160;starts&#160;empty&#160;next&#160;time.</text>
+<text x="16" y="84" font-family="Menlo, monospace" font-size="12" fill="#ff7b72" text-anchor="start">&#160;&#160;-&#160;wrong:&#160;`docker&#160;compose&#160;down`&#160;removes&#160;the&#160;containers&#160;and&#160;networks&#160;and&#160;keeps&#160;named&#160;volumes;&#160;only&#160;`down&#160;-v`</text>
+<text x="16" y="101" font-family="Menlo, monospace" font-size="12" fill="#c9d1d9" text-anchor="start">&#160;&#160;&#160;&#160;&#160;&#160;(`--volumes`)&#160;deletes&#160;them.</text>
+<text x="16" y="118" font-family="Menlo, monospace" font-size="12" fill="#d2a8ff" text-anchor="start">&#160;&#160;verdict:&#160;wrong:&#160;1&#160;claim(s),&#160;1&#160;wrong,&#160;0&#160;caution</text>
+<text x="16" y="135" font-family="Menlo, monospace" font-size="12" fill="#c9d1d9" text-anchor="start"></text>
+<text x="16" y="152" font-family="Menlo, monospace" font-size="12" fill="#79c0ff" text-anchor="start">==&#160;3.&#160;external&#160;volumes</text>
+<text x="16" y="169" font-family="Menlo, monospace" font-size="12" fill="#a5a5a5" text-anchor="start">answer:&#160;With&#160;`external:&#160;true`,&#160;compose&#160;creates&#160;the&#160;volume&#160;if&#160;it&#160;doesn't&#160;exist&#160;yet.</text>
+<text x="16" y="186" font-family="Menlo, monospace" font-size="12" fill="#ff7b72" text-anchor="start">&#160;&#160;-&#160;wrong:&#160;Compose&#160;does&#160;not&#160;create&#160;an&#160;`external`&#160;volume:&#160;`up`&#160;stops&#160;with&#160;"external&#160;volume&#160;not&#160;found"&#160;until&#160;it&#160;exists</text>
+<text x="16" y="203" font-family="Menlo, monospace" font-size="12" fill="#c9d1d9" text-anchor="start">&#160;&#160;&#160;&#160;&#160;&#160;(`docker&#160;volume&#160;create&#160;&#60;name&#62;`).</text>
+<text x="16" y="220" font-family="Menlo, monospace" font-size="12" fill="#d2a8ff" text-anchor="start">&#160;&#160;verdict:&#160;wrong:&#160;1&#160;claim(s),&#160;1&#160;wrong,&#160;0&#160;caution</text>
+<text x="16" y="237" font-family="Menlo, monospace" font-size="12" fill="#c9d1d9" text-anchor="start"></text>
+<text x="16" y="254" font-family="Menlo, monospace" font-size="12" fill="#79c0ff" text-anchor="start">==&#160;5.&#160;stale&#160;node_modules</text>
+<text x="16" y="271" font-family="Menlo, monospace" font-size="12" fill="#a5a5a5" text-anchor="start">answer:&#160;After&#160;`docker&#160;compose&#160;up&#160;--build`,&#160;the&#160;`node_modules`&#160;volume&#160;gets&#160;the&#160;new&#160;packages&#160;from&#160;the&#160;image.</text>
+<text x="16" y="288" font-family="Menlo, monospace" font-size="12" fill="#ff7b72" text-anchor="start">&#160;&#160;-&#160;wrong:&#160;Rebuilding&#160;or&#160;recreating&#160;keeps&#160;a&#160;volume,&#160;named&#160;or&#160;anonymous,&#160;and&#160;its&#160;content;&#160;a&#160;volume&#160;that&#160;already&#160;has</text>
+<text x="16" y="305" font-family="Menlo, monospace" font-size="12" fill="#c9d1d9" text-anchor="start">&#160;&#160;&#160;&#160;&#160;&#160;files&#160;is&#160;not&#160;copied&#160;into&#160;again.&#160;Use&#160;`docker&#160;compose&#160;up&#160;-V`&#160;(`--renew-anon-volumes`)&#160;or&#160;remove&#160;the&#160;volume&#160;to&#160;get</text>
+<text x="16" y="322" font-family="Menlo, monospace" font-size="12" fill="#c9d1d9" text-anchor="start">&#160;&#160;&#160;&#160;&#160;&#160;the&#160;new&#160;image's&#160;files.</text>
+<text x="16" y="339" font-family="Menlo, monospace" font-size="12" fill="#d2a8ff" text-anchor="start">&#160;&#160;verdict:&#160;wrong:&#160;1&#160;claim(s),&#160;1&#160;wrong,&#160;0&#160;caution</text>
+<text x="16" y="356" font-family="Menlo, monospace" font-size="12" fill="#c9d1d9" text-anchor="start"></text>
+<text x="16" y="373" font-family="Menlo, monospace" font-size="12" fill="#79c0ff" text-anchor="start">==&#160;8.&#160;bare&#160;name&#160;or&#160;folder</text>
+<text x="16" y="390" font-family="Menlo, monospace" font-size="12" fill="#a5a5a5" text-anchor="start">answer:&#160;`pgdata:/var/lib/postgresql/data`&#160;mounts&#160;the&#160;`pgdata`&#160;folder&#160;from&#160;your&#160;project&#160;directory.</text>
+<text x="16" y="407" font-family="Menlo, monospace" font-size="12" fill="#ff7b72" text-anchor="start">&#160;&#160;-&#160;wrong:&#160;`pgdata:/var/lib/postgresql/data`&#160;mounts&#160;the&#160;named&#160;volume&#160;`pgdata`,&#160;not&#160;a&#160;folder:&#160;write&#160;`./pgdata`&#160;for&#160;a</text>
+<text x="16" y="424" font-family="Menlo, monospace" font-size="12" fill="#c9d1d9" text-anchor="start">&#160;&#160;&#160;&#160;&#160;&#160;host&#160;folder.</text>
+<text x="16" y="441" font-family="Menlo, monospace" font-size="12" fill="#d2a8ff" text-anchor="start">&#160;&#160;verdict:&#160;wrong:&#160;1&#160;claim(s),&#160;1&#160;wrong,&#160;0&#160;caution</text>
+<text x="16" y="458" font-family="Menlo, monospace" font-size="12" fill="#c9d1d9" text-anchor="start"></text>
+<text x="16" y="475" font-family="Menlo, monospace" font-size="12" fill="#79c0ff" text-anchor="start">==&#160;9.&#160;the&#160;volume's&#160;real&#160;name</text>
+<text x="16" y="492" font-family="Menlo, monospace" font-size="12" fill="#a5a5a5" text-anchor="start">answer:&#160;`docker&#160;volume&#160;ls`&#160;will&#160;list&#160;it&#160;as&#160;`pgdata`.</text>
+<text x="16" y="509" font-family="Menlo, monospace" font-size="12" fill="#ff7b72" text-anchor="start">&#160;&#160;-&#160;wrong:&#160;Docker&#160;calls&#160;the&#160;volume&#160;`shop_pgdata`,&#160;not&#160;`pgdata`.</text>
+<text x="16" y="526" font-family="Menlo, monospace" font-size="12" fill="#d2a8ff" text-anchor="start">&#160;&#160;verdict:&#160;wrong:&#160;1&#160;claim(s),&#160;1&#160;wrong,&#160;0&#160;caution</text>
+<text x="16" y="543" font-family="Menlo, monospace" font-size="12" fill="#c9d1d9" text-anchor="start"></text>
+<text x="16" y="560" font-family="Menlo, monospace" font-size="12" fill="#79c0ff" text-anchor="start">==&#160;10.&#160;a&#160;compose&#160;file&#160;with&#160;five&#160;problems</text>
+<text x="16" y="577" font-family="Menlo, monospace" font-size="12" fill="#a5a5a5" text-anchor="start">answer:&#160;(compose&#160;file&#160;with&#160;five&#160;problems)</text>
+<text x="16" y="594" font-family="Menlo, monospace" font-size="12" fill="#ff7b72" text-anchor="start">&#160;&#160;-&#160;wrong:&#160;`app`,&#160;line&#160;6:&#160;a&#160;second&#160;mount&#160;on&#160;`/etc/nginx/conf.d`;&#160;compose&#160;keeps&#160;only&#160;the&#160;last&#160;one&#160;and&#160;drops&#160;the</text>
+<text x="16" y="611" font-family="Menlo, monospace" font-size="12" fill="#c9d1d9" text-anchor="start">&#160;&#160;&#160;&#160;&#160;&#160;earlier.</text>
+<text x="16" y="628" font-family="Menlo, monospace" font-size="12" fill="#ff7b72" text-anchor="start">&#160;&#160;-&#160;wrong:&#160;`app`,&#160;line&#160;7:&#160;`cache`&#160;is&#160;not&#160;declared&#160;under&#160;the&#160;top-level&#160;`volumes:`&#160;key,&#160;so&#160;compose&#160;refuses&#160;the&#160;file.</text>
+<text x="16" y="645" font-family="Menlo, monospace" font-size="12" fill="#ff7b72" text-anchor="start">&#160;&#160;-&#160;wrong:&#160;`app`,&#160;line&#160;8:&#160;the&#160;container&#160;path&#160;`ro`&#160;is&#160;not&#160;absolute;&#160;the&#160;engine&#160;refuses&#160;to&#160;create&#160;the&#160;container.</text>
+<text x="16" y="662" font-family="Menlo, monospace" font-size="12" fill="#e3b341" text-anchor="start">&#160;&#160;-&#160;caution:&#160;`app`,&#160;line&#160;9:&#160;compose&#160;does&#160;not&#160;know&#160;the&#160;option&#160;`readonly`&#160;and&#160;drops&#160;it,&#160;so&#160;the&#160;mount&#160;is&#160;read-write;&#160;use</text>
+<text x="16" y="679" font-family="Menlo, monospace" font-size="12" fill="#c9d1d9" text-anchor="start">&#160;&#160;&#160;&#160;&#160;&#160;`ro`.</text>
+<text x="16" y="696" font-family="Menlo, monospace" font-size="12" fill="#ff7b72" text-anchor="start">&#160;&#160;-&#160;wrong:&#160;`logs`,&#160;line&#160;11:&#160;an&#160;`external`&#160;volume&#160;cannot&#160;set&#160;`driver`&#160;or&#160;`driver_opts`;&#160;compose&#160;refuses&#160;the&#160;file.</text>
+<text x="16" y="713" font-family="Menlo, monospace" font-size="12" fill="#d2a8ff" text-anchor="start">&#160;&#160;verdict:&#160;wrong:&#160;5&#160;claim(s),&#160;4&#160;wrong,&#160;1&#160;caution</text>
+<text x="16" y="730" font-family="Menlo, monospace" font-size="12" fill="#c9d1d9" text-anchor="start"></text>
+</svg>
